@@ -1,5 +1,22 @@
 # CHANGELOG
 
+## 0.3.0
+
+按 Cortico 扩展市场的审查意见改三处。
+
+**BREAKING CHANGE:** World id 从 `music` 改为 `musiccompanion`，配置段从 `worlds.music.*`
+改为 `worlds.musiccompanion.*`，工具名从 `music_*` 改为 `companion_*`，事件类型从 `music.*`
+改为 `musiccompanion.*`。旧 id 与已有的 `cortico-world-music` 撞名，Cortico 遇到两个同 id
+的扩展只加载先加载的那个，两个包装不到一起。
+
+迁移：把部署 `config.json` 里 `worlds.music` 这一整个对象改名为 `worlds.musiccompanion`，
+其余键不动。索引里没有别的 World 用过旧名，改完重启即恢复原来的启用状态与配置。
+
+- 歌词请求的 User-Agent 改为本包自己的仓库地址，不再指向扩展市场的索引仓。
+- 启用内核进程日志通道的代码在 0.1.1 已整套移除，本版无残留。若你在 0.1.0 里用管理员
+  模式跑过，那条通道可能还开着，可以这样关回去：
+  `wevtutil sl Microsoft-Windows-Kernel-Process/Analytic /e:false`
+
 ## 0.2.0
 
 加上她自己的音乐感受与口味。

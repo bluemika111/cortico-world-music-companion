@@ -8,7 +8,7 @@ import type { LyricLine, LyricsView, TrackIdentity } from './types.ts';
 import { sanitizeLyrics } from './sanitize.ts';
 
 const LRCLIB_BASE = 'https://lrclib.net/api';
-const USER_AGENT = 'cortico-world-music/0.1 (https://github.com/Pal-AI-Lab/cortico-extensions)';
+const USER_AGENT = 'cortico-world-music-companion/0.3 (https://github.com/bluemika111/cortico-world-music-companion)';
 const REQUEST_TIMEOUT_MS = 8_000;
 
 /** 一份取到的歌词。timed 为假时只有 plain，歌词不参与对齐。 */

@@ -1,7 +1,7 @@
 import type { ConfigGroup } from 'cortico/core/types.ts';
 
 /**
- * config.json 的 worlds.music 段。键扁平，WebUI 的配置接口写不了列表和对象；
+ * config.json 的 worlds.musiccompanion 段。键扁平，WebUI 的配置接口写不了列表和对象；
  * 播放器名单是一段逗号分隔的文本。
  */
 export interface MusicConfigSection {
@@ -34,13 +34,13 @@ export const MUSIC_DEFAULTS: MusicConfigSection = {
 };
 
 export const MUSIC_CONFIG_GROUP: ConfigGroup = {
-  id: 'world:music',
-  owner: 'world:music',
+  id: 'world:musiccompanion',
+  owner: 'world:musiccompanion',
   schema: {
     type: 'object',
     title: '音乐伙伴',
     properties: {
-      'worlds.music.pollSec': {
+      'worlds.musiccompanion.pollSec': {
         type: 'integer',
         title: '采样间隔',
         description: '隔几秒读一次媒体会话与音频特征。',
@@ -48,7 +48,7 @@ export const MUSIC_CONFIG_GROUP: ConfigGroup = {
         'x-suffix': '秒',
         'x-hot': true,
       },
-      'worlds.music.confirmSec': {
+      'worlds.musiccompanion.confirmSec': {
         type: 'integer',
         title: '确认换歌',
         description: '一首歌连续停留这么久才算真的在听，避免切歌与广告的抖动被当成换歌。',
@@ -56,7 +56,7 @@ export const MUSIC_CONFIG_GROUP: ConfigGroup = {
         'x-suffix': '秒',
         'x-hot': true,
       },
-      'worlds.music.endGraceSec': {
+      'worlds.musiccompanion.endGraceSec': {
         type: 'integer',
         title: '收尾宽限',
         description: '播放器消失或停住这么久算这一首结束；期间恢复仍算同一首。',
@@ -64,7 +64,7 @@ export const MUSIC_CONFIG_GROUP: ConfigGroup = {
         'x-suffix': '秒',
         'x-hot': true,
       },
-      'worlds.music.noteSec': {
+      'worlds.musiccompanion.noteSec': {
         type: 'integer',
         title: '播放中摘要',
         description: '一直在听的时候，每隔这么久告诉她一次此刻放到哪里；填 0 关闭。',
@@ -72,7 +72,7 @@ export const MUSIC_CONFIG_GROUP: ConfigGroup = {
         'x-suffix': '秒',
         'x-hot': true,
       },
-      'worlds.music.silentSec': {
+      'worlds.musiccompanion.silentSec': {
         type: 'integer',
         title: '抓不到声音多久后提醒',
         description: '播放器说在放、但这台电脑的音频回路上没有声音时，持续这么久就提醒她一次。',
@@ -80,13 +80,13 @@ export const MUSIC_CONFIG_GROUP: ConfigGroup = {
         'x-suffix': '秒',
         'x-hot': true,
       },
-      'worlds.music.lyrics': {
+      'worlds.musiccompanion.lyrics': {
         type: 'boolean',
         title: '同步歌词',
         description: '向 LRCLIB 要一份带时间轴的歌词，对齐到播放进度；只发当前这一句与下一句。',
         'x-hot': true,
       },
-      'worlds.music.players': {
+      'worlds.musiccompanion.players': {
         type: 'string',
         title: '只认这些播放器',
         description: '逗号分隔，匹配来源应用标识或进程名的一部分；留空表示所有播放器都算。',

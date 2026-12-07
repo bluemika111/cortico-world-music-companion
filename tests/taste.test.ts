@@ -113,7 +113,7 @@ describe('renderTaste', () => {
   it('一条都没有时直说，并指出怎么记', () => {
     const text = renderTaste({ liked: [], disliked: [], artists: [], total: 0 }, 30);
     expect(text).toContain('还没有对任何一首歌表过态');
-    expect(text).toContain('music_feel');
+    expect(text).toContain('companion_feel');
   });
 });
 

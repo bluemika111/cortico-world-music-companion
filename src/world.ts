@@ -65,7 +65,7 @@ export interface MusicWorldOptions {
 /** 全部工具的声明；definition 的 describe 与 `tools()` 都取它。 */
 export const MUSIC_TOOL_DECLS: ReadonlyArray<Omit<ToolDef, 'handler'>> = [
   {
-    name: 'music_now',
+    name: 'companion_now',
     description:
       'Report what is playing right now: track, artist, source app, position, what the sound measures like, '
       + 'and the lyric line being sung. Read-only; do not poll it on a timer.',
@@ -73,7 +73,7 @@ export const MUSIC_TOOL_DECLS: ReadonlyArray<Omit<ToolDef, 'handler'>> = [
     parameters: { type: 'object', additionalProperties: false, properties: {} },
   },
   {
-    name: 'music_lyrics',
+    name: 'companion_lyrics',
     description:
       'Return the lyric lines around the current position for the track playing now, from LRCLIB. '
       + 'A few lines only, never the whole song. Read-only.',
@@ -92,7 +92,7 @@ export const MUSIC_TOOL_DECLS: ReadonlyArray<Omit<ToolDef, 'handler'>> = [
     },
   },
   {
-    name: 'music_history',
+    name: 'companion_history',
     description:
       'Report which tracks were listened to over the last days, from this World\'s own record file. Read-only.',
     tags: ['read'],
@@ -105,7 +105,7 @@ export const MUSIC_TOOL_DECLS: ReadonlyArray<Omit<ToolDef, 'handler'>> = [
     },
   },
   {
-    name: 'music_feel',
+    name: 'companion_feel',
     description:
       'Record your own reaction to the track playing right now: whether you like it, plus one line in your own '
       + 'words if you have something to say. This is your judgement, not a measurement — write it when it actually '
@@ -130,7 +130,7 @@ export const MUSIC_TOOL_DECLS: ReadonlyArray<Omit<ToolDef, 'handler'>> = [
     },
   },
   {
-    name: 'music_taste',
+    name: 'companion_taste',
     description:
       'Read back your own taste in music: the tracks you said you liked, the ones you did not, and which artists '
       + 'you keep coming back to. Everything it reports is something you said yourself. Read-only.',
@@ -194,7 +194,7 @@ function rawTrack(session: {
 }
 
 export class MusicWorld implements World {
-  readonly id = 'music';
+  readonly id = 'musiccompanion';
 
   private host: WorldHost | null = null;
   private probe: MusicProbe | null = null;
@@ -253,7 +253,7 @@ export class MusicWorld implements World {
       invoke: (panel, method, args) => this.invokePanel(panel, method, args),
       promptDocs: [
         {
-          key: 'worlds.music.envPrompt',
+          key: 'worlds.musiccompanion.envPrompt',
           title: zh ? '音乐伙伴 · 环境提示词' : 'Music Companion · environment prompt',
           description: zh
             ? '说明这些事件是什么、什么时候来，以及「听不到声音」意味着什么。'
@@ -595,7 +595,7 @@ export class MusicWorld implements World {
 
     await host.pushEvent(
       {
-        type: `music.${event.kind}`,
+        type: `musiccompanion.${event.kind}`,
         ts: nowIso(this.opts.timezone),
         source: this.id,
         senderKey: this.id,

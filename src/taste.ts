@@ -78,7 +78,7 @@ export function renderTasteMemory(view: TasteView | null): string {
   return `你以前对这首说过：${stance}${note}`;
 }
 
-/** `music_feel` 的回执：确认写下了什么，并说明这是第几次。 */
+/** `companion_feel` 的回执：确认写下了什么，并说明这是第几次。 */
 export function renderFeelReceipt(
   track: TrackIdentity,
   verdict: Verdict,
@@ -92,7 +92,7 @@ export function renderFeelReceipt(
   return `记下了：你对 ${name} ${stance}${mine}。${repeat}`.trim();
 }
 
-/** `music_taste` 的回执：她的口味档案，只列她明确表过态的歌。 */
+/** `companion_taste` 的回执：她的口味档案，只列她明确表过态的歌。 */
 export function renderTaste(summary: {
   liked: TasteEntry[];
   disliked: TasteEntry[];
@@ -100,7 +100,7 @@ export function renderTaste(summary: {
   total: number;
 }, days: number): string {
   if (summary.total === 0) {
-    return `最近 ${days} 天里，你还没有对任何一首歌表过态。遇到想记的，用 music_feel 记一句。`;
+    return `最近 ${days} 天里，你还没有对任何一首歌表过态。遇到想记的，用 companion_feel 记一句。`;
   }
 
   const lines: string[] = [`最近 ${days} 天你表过态的歌共 ${summary.total} 首。`];

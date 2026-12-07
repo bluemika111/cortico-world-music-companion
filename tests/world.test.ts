@@ -101,7 +101,7 @@ describe('Music World', () => {  it('干装载不报失败：装载器会接受�
 
   it('配置默认值里 enabled 是关的，配置组描述的每个键都在默认值里', () => {
     expect(MUSIC_DEFAULTS.enabled).toBe(false);
-    const paths = new Set(Object.keys(MUSIC.defaults()).map((key) => `worlds.music.${key}`));
+    const paths = new Set(Object.keys(MUSIC.defaults()).map((key) => `worlds.musiccompanion.${key}`));
     for (const path of Object.keys(MUSIC_CONFIG_GROUP.schema.properties)) {
       expect(paths.has(path)).toBe(true);
     }
@@ -110,7 +110,7 @@ describe('Music World', () => {  it('干装载不报失败：装载器会接受�
   it('报出五个工具的名字与环境提示词模板', () => {
     const world = MUSIC.create(fakeWorldContext(MUSIC, { scratchDir }));
     expect(world.tools().map((t) => t.name)).toEqual([
-      'music_now', 'music_lyrics', 'music_history', 'music_feel', 'music_taste',
+      'companion_now', 'companion_lyrics', 'companion_history', 'companion_feel', 'companion_taste',
     ]);
     expect(world.envPromptVars()).toEqual({});
     const docs = world.webUi!().promptDocs ?? [];
@@ -122,8 +122,8 @@ describe('Music World', () => {  it('干装载不报失败：装载器会接受�
     const declared = MUSIC.describe!.tools.map((t) => t.name).sort();
     expect(world.tools().map((t) => t.name).sort()).toEqual(declared);
     const eventTypes = MUSIC.describe!.events.map((e) => e.type);
-    expect(eventTypes).toContain('music.started');
-    expect(eventTypes).toContain('music.silent');
+    expect(eventTypes).toContain('musiccompanion.started');
+    expect(eventTypes).toContain('musiccompanion.silent');
   });
 
   it('第一次识别到歌就报开始，正文带歌名与来源', async () => {
@@ -133,14 +133,14 @@ describe('Music World', () => {  it('干装载不报失败：装载器会接受�
     await world.start(host);
     await drive(world);
 
-    expect(host.events.map((e) => e.type)).toEqual(['music.started']);
+    expect(host.events.map((e) => e.type)).toEqual(['musiccompanion.started']);
     expect(host.events[0].text).toContain('Radiohead《Creep》');
     expect(host.events[0].text).toContain('spotify.exe');
     expect(host.pushOpts[0]?.trigger).toBe('flush');
     await world.stop();
   });
 
-  it('music_now 报出进度与听感', async () => {
+  it('companion_now 报出进度与听感', async () => {
     const probe = fakeProbe();
     let now = 0;
     const world = make({}, probe, () => now);
@@ -148,7 +148,7 @@ describe('Music World', () => {  it('干装载不报失败：装载器会接受�
     await drive(world);
     now = 5_000;
 
-    const tool = world.tools().find((t) => t.name === 'music_now')!;
+    const tool = world.tools().find((t) => t.name === 'companion_now')!;
     const text = String(await tool.handler({}, {} as ToolCallContext));
     expect(text).toContain('Radiohead《Creep》');
     expect(text).toContain('听感：');
@@ -186,17 +186,17 @@ describe('Music World', () => {  it('干装载不报失败：装载器会接受�
     const tick = () => (world as unknown as { tick(): Promise<void> }).tick();
     await new Promise((r) => setTimeout(r, 20));
     await tick();
-    expect(host.events.map((e) => e.type)).toEqual(['music.started']);
+    expect(host.events.map((e) => e.type)).toEqual(['musiccompanion.started']);
 
     now += 10_000;
     await tick();
-    const silent = host.events.find((e) => e.type === 'music.silent');
+    const silent = host.events.find((e) => e.type === 'musiccompanion.silent');
     expect(silent).toBeDefined();
     expect(silent!.text).toContain('没有声音经过');
     await world.stop();
   });
 
-  it('一首结束写一条记录，music_history 读得到', async () => {
+  it('一首结束写一条记录，companion_history 读得到', async () => {
     const probe = fakeProbe();
     let now = 0;
     const world = make({}, probe, () => now);
@@ -213,7 +213,7 @@ describe('Music World', () => {  it('干装载不报失败：装载器会接受�
     const record = join(scratchDir, 'music-listened.jsonl');
     expect(existsSync(record)).toBe(true);
 
-    const history = world.tools().find((t) => t.name === 'music_history')!;
+    const history = world.tools().find((t) => t.name === 'companion_history')!;
     const text = String(await history.handler({ days: 1 }, {} as ToolCallContext));
     expect(text).toContain('Creep');
     await world.stop();
@@ -262,7 +262,7 @@ describe('Music World', () => {  it('干装载不报失败：装载器会接受�
 
     now += 40_000;
     await drive(world);
-    expect(host.events.map((e) => e.type)).toEqual(['music.started']);
+    expect(host.events.map((e) => e.type)).toEqual(['musiccompanion.started']);
     await world.stop();
   });
 
@@ -294,13 +294,13 @@ describe('Music World', () => {  it('干装载不报失败：装载器会接受�
     await world.stop();
   });
 
-  it('music_feel 记下她的表态，写进自己的记录文件', async () => {
+  it('companion_feel 记下她的表态，写进自己的记录文件', async () => {
     const probe = fakeProbe();
     const world = make({}, probe, () => 0);
     await world.start(new FakeHost());
     await drive(world);
 
-    const feel = world.tools().find((t) => t.name === 'music_feel')!;
+    const feel = world.tools().find((t) => t.name === 'companion_feel')!;
     const receipt = String(await feel.handler({ verdict: 'like', note: '前奏一响就想起高二' }, {} as ToolCallContext));
     expect(receipt).toContain('Radiohead《Creep》');
     expect(receipt).toContain('前奏一响就想起高二');
@@ -320,7 +320,7 @@ describe('Music World', () => {  it('干装载不报失败：装载器会接受�
     await world.start(host);
     await drive(world);
 
-    const feel = world.tools().find((t) => t.name === 'music_feel')!;
+    const feel = world.tools().find((t) => t.name === 'companion_feel')!;
     await feel.handler({ verdict: 'dislike', note: '太吵' }, {} as ToolCallContext);
     now += 60_000;
     await feel.handler({ verdict: 'like', note: '后来听懂了' }, {} as ToolCallContext);
@@ -339,36 +339,36 @@ describe('Music World', () => {  it('干装载不报失败：装载器会接受�
     await world.stop();
   });
 
-  it('music_taste 读回她表过态的歌', async () => {
+  it('companion_taste 读回她表过态的歌', async () => {
     const probe = fakeProbe();
     const world = make({}, probe, () => 0);
     await world.start(new FakeHost());
     await drive(world);
 
-    const feel = world.tools().find((t) => t.name === 'music_feel')!;
+    const feel = world.tools().find((t) => t.name === 'companion_feel')!;
     await feel.handler({ verdict: 'like', note: '好听' }, {} as ToolCallContext);
 
-    const taste = world.tools().find((t) => t.name === 'music_taste')!;
+    const taste = world.tools().find((t) => t.name === 'companion_taste')!;
     const text = String(await taste.handler({ days: 30 }, {} as ToolCallContext));
     expect(text).toContain('Creep');
     expect(text).toContain('Radiohead');
     await world.stop();
   });
 
-  it('没有表态时 music_taste 直说，并指出怎么记', async () => {
+  it('没有表态时 companion_taste 直说，并指出怎么记', async () => {
     const world = make({}, fakeProbe(), () => 0);
     await world.start(new FakeHost());
-    const taste = world.tools().find((t) => t.name === 'music_taste')!;
+    const taste = world.tools().find((t) => t.name === 'companion_taste')!;
     const text = String(await taste.handler({}, {} as ToolCallContext));
     expect(text).toContain('还没有对任何一首歌表过态');
     await world.stop();
   });
 
-  it('music_feel 拒绝不认识的态度', async () => {
+  it('companion_feel 拒绝不认识的态度', async () => {
     const world = make({}, fakeProbe(), () => 0);
     await world.start(new FakeHost());
     await drive(world);
-    const feel = world.tools().find((t) => t.name === 'music_feel')!;
+    const feel = world.tools().find((t) => t.name === 'companion_feel')!;
     const text = String(await feel.handler({ verdict: 'meh' }, {} as ToolCallContext));
     expect(text).toContain('bad input');
     await world.stop();

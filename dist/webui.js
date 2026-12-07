@@ -1,4 +1,4 @@
-// src/webui/client.ts
+// cortico-world-music-companion/src/webui/client.ts
 var TEXT = {
   zh: {
     title: "\u64AD\u653E\u5668",
