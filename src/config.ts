@@ -38,7 +38,7 @@ export const MUSIC_CONFIG_GROUP: ConfigGroup = {
   owner: 'world:musiccompanion',
   schema: {
     type: 'object',
-    title: '音乐伙伴',
+    title: '一起听音乐',
     properties: {
       'worlds.musiccompanion.pollSec': {
         type: 'integer',

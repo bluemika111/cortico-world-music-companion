@@ -60,6 +60,7 @@ export const MUSIC: WorldDefinition<MusicConfigSection> = {
       {
         type: 'musiccompanion.note',
         description: { zh: '一直在听的时候每隔一段时间递一份此刻的完整快照。', en: 'A full snapshot of what is playing, handed over every so often while the music continues.' },
+        tags: ['snapshot'],
       },
       {
         type: 'musiccompanion.silent',

@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 0.4.0
+
+- 扩展中文名改为「一起听音乐」，加图标 `assets/icon.png`，WebUI 里的 World 名按语言显示。
+- 事件按外部事件投递：`origin: 'external'`，进 `external_event_frame` 投递区，不冒充内部通知。
+- `musiccompanion.note` 带 `snapshot` 标签。
+- 补声明 `injection-risk` 标签：曲目与歌词的第三方文字随事件进入对话。
+- 补 `CLAUDE.md`，`files` 加入 `assets`。
+
 ## 0.3.0
 
 按 Cortico 扩展市场的审查意见改三处。

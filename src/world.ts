@@ -1,9 +1,9 @@
 /**
- * 音乐伙伴：轮询系统媒体会话与输出回路，把「他在听什么、放到哪、这段声音什么样」交给模型。
+ * 一起听音乐：轮询系统媒体会话与输出回路，把「他在听什么、放到哪、这段声音什么样」交给模型。
  * 这里不判断该不该搭话、说什么，只写 World 能确认的：歌名、来源、进度、听感、正在唱的那句。
  *
  * 平台细节全在一个常驻 PowerShell 子进程里（scripts/music.ps1）：SMTC 走 WinRT，
- * 声音走 WASAPI loopback，进程启动在提权时走 ETW。本进程只看 JSON。
+ * 声音走 WASAPI loopback，进程启动靠进程名单差分。本进程只看 JSON。
  */
 import { promises as fs } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -240,6 +240,7 @@ export class MusicWorld implements World {
   webUi(language = 'zh'): WorldWebUiDecl {
     const zh = language !== 'en';
     return {
+      label: zh ? '一起听音乐' : 'Music Companion',
       config: [MUSIC_CONFIG_GROUP],
       panels: [
         {
@@ -254,7 +255,7 @@ export class MusicWorld implements World {
       promptDocs: [
         {
           key: 'worlds.musiccompanion.envPrompt',
-          title: zh ? '音乐伙伴 · 环境提示词' : 'Music Companion · environment prompt',
+          title: zh ? '一起听音乐 · 环境提示词' : 'Music Companion · environment prompt',
           description: zh
             ? '说明这些事件是什么、什么时候来，以及「听不到声音」意味着什么。'
             : 'What these events are, when they arrive, and what it means when no sound can be heard.',
@@ -310,7 +311,7 @@ export class MusicWorld implements World {
       if (!probe) {
         if (!this.probeUnsupported) {
           this.probeUnsupported = true;
-          this.host?.log.warn('音乐伙伴只支持 Windows；这个系统上读不到媒体会话，不发事件。');
+          this.host?.log.warn('一起听音乐只支持 Windows；这个系统上读不到媒体会话，不发事件。');
         }
         this.probeRetryAt = Number.POSITIVE_INFINITY;
         return null;
@@ -598,8 +599,12 @@ export class MusicWorld implements World {
         type: `musiccompanion.${event.kind}`,
         ts: nowIso(this.opts.timezone),
         source: this.id,
+        // 曲目与歌词是播放器和公网歌词库给的文字：它们只能作为外部事件、经
+        // external_event_frame 投递，永远不作为 internal 通知进入对话。
+        origin: 'external',
         senderKey: this.id,
         text,
+        ...(event.kind === 'note' ? { tags: ['snapshot'] as const } : {}),
         meta: {
           track: parts.track?.title ?? '',
           artist: parts.track?.artist ?? '',

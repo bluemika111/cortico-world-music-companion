@@ -1,6 +1,6 @@
 {
   "name": "cortico-world-music-companion",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "type": "module",
   "description": "Music Companion — a Cortico World that lets the bot hear what this machine is playing: the track, what it sounds like, and the lyric line being sung right now",
   "license": "MIT",
@@ -34,10 +34,11 @@
     "kind": "world",
     "api": 6,
     "displayName": "Music Companion",
+    "icon": "assets/icon.png",
     "webUiClient": "dist/webui.js",
     "locales": {
       "zh": {
-        "displayName": "音乐伙伴",
+        "displayName": "一起听音乐",
         "description": "听见这台电脑在放什么：歌名、歌手、此刻唱到哪一句，以及这段声音听起来什么样。"
       },
       "en": {
@@ -49,7 +50,8 @@
       "internet",
       "apps",
       "sensitive-data",
-      "internal-state"
+      "internal-state",
+      "injection-risk"
     ],
     "describe": "describe.json"
   },
@@ -57,6 +59,7 @@
     "src",
     "scripts",
     "dist",
+    "assets",
     "README.md",
     "CHANGELOG.md",
     "describe.json"

@@ -161,7 +161,7 @@ describe('数据与指令的边界', () => {
 describe('renderEvent', () => {
   it('开始播放带曲目与来源', () => {
     const text = renderEvent({ kind: 'started', at: 0, track, positionSec: 0 }, parts(), opts, audio());
-    expect(text).toContain('[music] 23:17');
+    expect(text).toContain('[musiccompanion] 23:17');
     expect(text).toContain('Radiohead《Creep》');
     expect(text).toContain('spotify.exe');
     expect(text).toContain('听感：');

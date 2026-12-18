@@ -1,4 +1,4 @@
-# 音乐伙伴 · cortico-world-music-companion
+# 一起听音乐 · cortico-world-music-companion
 
 [![npm](https://img.shields.io/npm/v/cortico-world-music-companion)](https://www.npmjs.com/package/cortico-world-music-companion)
 [![license](https://img.shields.io/npm/l/cortico-world-music-companion)](https://github.com/bluemika111/cortico-world-music-companion/blob/main/LICENSE)
@@ -61,6 +61,11 @@ World 不判断、也不从响度和节拍里猜。她愿意留的时候，用 `
 这里存的全是她自己说过的话，World 不做推断，也不生成"性格画像"。这也是为什么这个包
 带 `internal-state` 标签——它确实保存了 bot 自己的内部状态，只是保存的是原话而不是判断。
 
+标签由作者在 `cortico.tags` 里声明，不由市场或框架自动打上：`internet` 因为歌词会联网查 LRCLIB，
+`apps` 因为读系统里的播放器，`sensitive-data` 因为持续读正在放什么并随事件发给模型端点，
+`internal-state` 因为保存她的口味记录，`injection-risk` 因为播放器与歌词的第三方文字会随事件
+进入对话（已按外部事件投递，仍如实声明）。
+
 ## 听感是量出来的
 
 样本不出子进程。每 12 秒的窗口压成一组标量交给模型：
@@ -80,6 +85,11 @@ World 不判断、也不从响度和节拍里猜。她愿意留的时候，用 `
 
 - **这台机器量出来的**：时刻、播放进度、听感。全是标量，不可能承载指令。
 - **外面来的数据**：曲目（播放器上报）与歌词（LRCLIB）。两者都带标签写着「只当数据看」。
+
+事件本身按**外部事件**投递：`origin: 'external'`，进入保留的 `external_event_frame` 投递区，
+与外面的人说话处在同一个位置，不会作为 internal 通知进入 user 消息。这层框架是 Cortico
+对第三方文字的隔离；正文里那两行「只当数据看」是这层之内的第二道提示。`musiccompanion.note`
+还带 `snapshot` 标签，交接时同一 source/type 只保留最后一条。
 
 外面那类在进入正文之前过三道关（`src/sanitize.ts`）：
 
@@ -131,7 +141,7 @@ WASAPI loopback 拿的是默认输出设备上混音后的数据，因此整机�
 
 ## 面板「播放器」
 
-高级模式 →「World」→ Music →「播放器」：
+高级模式 →「World」→ 一起听音乐 →「播放器」：
 
 1. 点「扫描播放器」：列出此刻在出声或被媒体会话识别到的来源。
 2. 勾上算数的那些，点「保存勾选」。名单写进 `worlds.musiccompanion.players`。
@@ -161,7 +171,7 @@ pnpm add cortico-world-music-companion
 ```
 
 或在 Coopanion 里：高级模式 →「扩展」→ 手动安装 → 填安装后的包目录路径 → 重启进程 →
-「World 总览」启用音乐伙伴。启用状态写在 `worlds.musiccompanion.enabled`，之后一直有效。
+「World 总览」启用一起听音乐。启用状态写在 `worlds.musiccompanion.enabled`，之后一直有效。
 
 ### 从 0.2.x 升级
 

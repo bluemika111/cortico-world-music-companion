@@ -188,21 +188,21 @@ function eventHeadline(event: MusicEvent, parts: EventParts, opts: TextOptions):
   const has = parts.track !== null;
   switch (event.kind) {
     case 'started':
-      return has ? `[music] ${at}，开始播放一首歌。` : `[music] ${at}，有声音开始播放，但播放器没有给出可用的曲目信息。`;
+      return has ? `[musiccompanion] ${at}，开始播放一首歌。` : `[musiccompanion] ${at}，有声音开始播放，但播放器没有给出可用的曲目信息。`;
     case 'track_changed': {
       const previous = parts.from ? `，之前是 ${song(parts.from)}` : '';
-      return `[music] ${at}，换了一首${previous}。`;
+      return `[musiccompanion] ${at}，换了一首${previous}。`;
     }
     case 'resumed':
-      return `[music] ${at}，接着放。`;
+      return `[musiccompanion] ${at}，接着放。`;
     case 'paused':
-      return `[music] ${at}，暂停在 ${clock(event.positionSec)}。`;
+      return `[musiccompanion] ${at}，暂停在 ${clock(event.positionSec)}。`;
     case 'stopped':
-      return `[music] ${at}，这一首结束了，实际放了 ${duration(event.playedMs)}。`;
+      return `[musiccompanion] ${at}，这一首结束了，实际放了 ${duration(event.playedMs)}。`;
     case 'note':
-      return `[music] ${at}，还在放。`;
+      return `[musiccompanion] ${at}，还在放。`;
     case 'silent':
-      return `[music] ${at}，放到 ${clock(event.positionSec)}。${silentNote()}`;
+      return `[musiccompanion] ${at}，放到 ${clock(event.positionSec)}。${silentNote()}`;
   }
 }
 
@@ -223,8 +223,8 @@ export function renderNow(now: NowPlaying, parts: EventParts, opts: TextOptions)
   const at = opts.localTime(now.at);
   const state = now.state === 'playing' ? '正在放' : '停着';
   const headline = parts.track
-    ? `[music] ${at}，${state}。`
-    : `[music] ${at}，有声音，但播放器没有给出可用的曲目信息。`;
+    ? `[musiccompanion] ${at}，${state}。`
+    : `[musiccompanion] ${at}，有声音，但播放器没有给出可用的曲目信息。`;
   const lines = [block(headline, parts, now.positionSec, now.audio)];
   if (now.silentButPlaying) lines.push(`注意：${silentNote()}`);
   if (parts.lyrics?.timed && parts.lyrics.linesRemaining > 0) {

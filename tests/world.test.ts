@@ -136,7 +136,29 @@ describe('Music World', () => {  it('干装载不报失败：装载器会接受�
     expect(host.events.map((e) => e.type)).toEqual(['musiccompanion.started']);
     expect(host.events[0].text).toContain('Radiohead《Creep》');
     expect(host.events[0].text).toContain('spotify.exe');
+    // 曲目与歌词是第三方文字：事件永远按外部投递，不冒充内部通知。
+    expect(host.events[0].origin).toBe('external');
     expect(host.pushOpts[0]?.trigger).toBe('flush');
+    await world.stop();
+  });
+
+  it('播放中的摘要带 snapshot 标签，其余事件不带', async () => {
+    const probe = fakeProbe();
+    let now = 0;
+    const world = make({ noteSec: 5 }, probe, () => now);
+    const host = new FakeHost();
+    await world.start(host);
+    await drive(world);
+
+    now += 6_000;
+    await drive(world);
+
+    const note = host.events.find((e) => e.type === 'musiccompanion.note');
+    expect(note).toBeDefined();
+    expect(note!.origin).toBe('external');
+    expect(note!.tags).toEqual(['snapshot']);
+    const started = host.events.find((e) => e.type === 'musiccompanion.started')!;
+    expect(started.tags).toBeUndefined();
     await world.stop();
   });
 

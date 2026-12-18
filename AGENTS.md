@@ -28,3 +28,11 @@ checkout; `<dir>` is this package's directory.
 - The probe answers JSON lines on stdin/stdout. Any new field it reports needs a matching
   normalisation in `src/probe/audio.ts` and, if the model sees it, a rendering in `src/model-text.ts`.
 - Never pass audio samples out of the child process. Only scalar features cross the boundary.
+
+- The world is named 一起听音乐 in Chinese; `cortico.locales.zh.displayName`, `webUi().label`, the
+  config group title and the prompt-doc title all carry that name.
+- `assets/icon.png` is the manifest icon; `files` ships `assets`.
+- Track metadata and lyric lines are third-party text: events go out with `origin: 'external'` and
+  reach the model through `external_event_frame`, never as internal notices. Keep that; the
+  `injection-risk` tag is declared for this reason. `musiccompanion.note` carries the `snapshot`
+  tag so a handoff keeps only the last one.
